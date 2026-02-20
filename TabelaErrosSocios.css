@@ -1,0 +1,31 @@
+:host {
+    display: block;
+}
+
+.slds-card__body_inner {
+    overflow-x: auto;
+}
+
+.slds-list_dotted li {
+    max-width: 40rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.slds-list_dotted {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.proximoAnterior{
+    cursor: pointer; 
+    display: flex;
+    gap: 5px;
+}
+
+.proximoAnterior.desabilitado {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}

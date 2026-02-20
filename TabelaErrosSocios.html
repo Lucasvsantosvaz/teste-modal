@@ -1,0 +1,116 @@
+<template>
+    <lightning-button 
+        variant="brand" 
+        label="Validar Sócios" 
+        onclick={abrirModal}>
+    </lightning-button>
+
+    <template if:true={modalAberto}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="tituloErrosSocios"
+            class="slds-modal slds-fade-in-open"
+        >
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="tituloErrosSocios" class="slds-text-heading_medium">
+                        Erro(s) ao validar o(s) Sócio(s)
+                    </h2>
+                    <h4>
+                        Para prosseguir, revise as informações abaixo
+                    </h4>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-scrollable_x">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Sócio">
+                                            Sócio(a)
+                                        </div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Erros">
+                                            Erros
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={registros} for:item="registro">
+                                    <tr key={registro.id}>
+                                        <td data-label="Sócio">
+                                            <div class="slds-truncate" title={registro.nome}>
+                                                {registro.nome}
+                                            </div>
+                                        </td>
+                                        <td data-label="Erros">
+                                            <template if:true={registro.errosEndereco}>
+                                                <ul class="slds-list_dotted slds-m-vertical_x-small">
+                                                    <template for:each={registro.errosVisiveis} for:item="erro">
+                                                        <li key={erro.chave} class="slds-truncate" title={erro.textoCompleto}>
+                                                            <span class="slds-text-color_error">
+                                                                {erro.textoExibicao}
+                                                            </span>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+
+                                                <template if:true={registro.temMais}>
+                                                    <div class="slds-text-body_small slds-text-color_weak">
+                                                        +{registro.quantidadeRestante} mais
+                                                    </div>
+                                                </template>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="slds-m-top_small slds-grid slds-grid_align-spread slds-align_absolute-center">
+                        <div class="proximoAnterior">
+                           <lightning-icon 
+                            class={classeAnterior}
+                            icon-name="utility:chevronleft"
+                            alternative-text="Anterior"
+                            size="small"
+                            onclick={paginaAnterior}
+                            variant="brand">
+                        </lightning-icon>
+
+                        <lightning-icon 
+                            class={classeProximo}
+                            icon-name="utility:chevronright"
+                            alternative-text="Próxima"
+                            size="small"
+                            onclick={proximaPagina}
+                            variant="brand">
+                        </lightning-icon>
+
+                        </div>
+
+                        <div class="slds-text-body_small slds-text-color_weak slds-m-left_small">
+                            Página {paginaAtual} de {totalPaginas}
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Fechar" 
+                        onclick={fecharModal}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
